@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>100 Characters: 3 a day</title>
+<meta name="claude:search" content="A daily Chinese learning tool that teaches three of the 100 most common simplified characters each day, then quizzes you on everything you have learned so far. It tracks which characters you miss and asks about them more often. Similar to a flashcard or spaced repetition app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef1f4;--ink:#1d2733;--muted:#5d6b7a;--card:#fff;--line:#cdd5dd;--accent:#1f6f5c;--on:#fff;--bad:#b4402f;--soft:#dcebe6;--softbad:#f3dcd7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b22;--ink:#e6ebf0;--muted:#97a5b3;--card:#1c252e;--line:#2e3a45;--accent:#5cc4a6;--on:#0e1a16;--bad:#e58a79;--soft:#1f3a33;--softbad:#3d2723;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141b22;--ink:#e6ebf0;--muted:#97a5b3;--card:#1c252e;--line:#2e3a45;--accent:#5cc4a6;--on:#0e1a16;--bad:#e58a79;--soft:#1f3a33;--softbad:#3d2723;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Figtree,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:24px 20px 48px}
+h1{font:700 22px/1.2 Figtree,system-ui,sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.hz{font-family:"Noto Serif SC","Songti SC","STSong","SimSun",serif;font-weight:700}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0 24px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.trio{display:flex;gap:10px;margin:0 0 20px}
+.trio div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;text-align:center;padding:14px 4px 8px}
+.trio .hz{font-size:56px;line-height:1.1;display:block}
+.trio small{color:var(--muted)}
+button{font:600 17px Figtree,system-ui,sans-serif;min-height:48px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer;width:100%;margin:0 0 10px;text-align:center}
+button.p{background:var(--accent);border-color:var(--accent);color:var(--on)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 20px;text-align:center;margin:0 0 18px}
+.card .big{font-size:120px;line-height:1.15;display:block}
+.card .py{font-size:30px;font-weight:600}
+.card .mn{font-size:20px;color:var(--muted)}
+.q .big{font-size:84px;line-height:1.2;display:block}
+.q .ask{color:var(--muted);margin:0 0 6px}
+.q .m{font-size:26px;font-weight:600;line-height:1.3}
+.opts button{text-align:left}
+.opts button.hz{text-align:center;font-size:34px}
+.opts button.ok{background:var(--soft);border-color:var(--accent)}
+.opts button.no{background:var(--softbad);border-color:var(--bad)}
+.fb{min-height:26px;font-weight:600;margin:0 0 10px}
+.fb.ok{color:var(--accent)}.fb.no{color:var(--bad)}
+.prog{color:var(--muted);margin:0 0 10px;display:flex;justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin:8px 0 24px}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 2px}
+.grid .hz{font-size:28px;display:block;line-height:1.2}
+.grid small{color:var(--muted);font-size:12px}
+.grid .weak{background:var(--softbad);border-color:var(--bad)}
+.grid .strong{background:var(--soft);border-color:var(--accent)}
+h2{font:600 18px Figtree,system-ui,sans-serif;margin:24px 0 4px}
+.miss{display:flex;gap:12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.miss .hz{font-size:30px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;min-height:40px;width:auto;font-weight:400;margin-top:12px}
+.score{font-size:48px;font-weight:700;margin:0}
+button.sp{width:auto;min-height:44px;margin:14px 0 0}
+.info{display:flex;gap:12px;align-items:baseline;justify-content:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 4px}
+.info .hz{font-size:36px;line-height:1.2}.info b{font-size:20px}
+.ex{text-align:left;margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}.ex .hz{font-size:24px;line-height:1.4}.ex .en{color:var(--muted)}.ex button{margin:8px 0 0;min-height:40px;font-size:15px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var D=("的|de|possessive particle|一|yī|one|是|shì|to be|不|bù|not|了|le|completed-action particle|人|rén|person|我|wǒ|I, me|在|zài|at, in, (doing)|有|yǒu|to have|他|tā|he, him|这|zhè|this|为|wèi / wéi|for / to be, to do|之|zhī|literary “of”|大|dà|big|来|lái|to come|以|yǐ|by means of, with|个|gè|general measure word|中|zhōng|middle, in|上|shàng|up, above|们|men|plural marker|到|dào|to arrive, to|说|shuō|to speak|国|guó|country|和|hé|and|地|dì / de|earth / adverb marker|也|yě|also|子|zǐ|child, son|时|shí|time|道|dào|way, road, to say|出|chū|to go out|而|ér|and, but (literary)|要|yào|to want, to need|于|yú|at, in (literary)|就|jiù|then, right away|下|xià|down, below|得|dé / de|to get / complement marker|可|kě|can, may|你|nǐ|you|年|nián|year|生|shēng|to be born, life|自|zì|self|会|huì|can, will, to meet|那|nà|that|后|hòu|after, behind|能|néng|to be able to|对|duì|correct, toward|着|zhe|ongoing-action particle|事|shì|matter, thing|其|qí|his/her/its (literary)|里|lǐ|inside|所|suǒ|place, “that which”|去|qù|to go|行|xíng / háng|OK, to walk / row|过|guò|to pass, past|家|jiā|home, family|十|shí|ten|用|yòng|to use|发|fā|to send, to emit|天|tiān|sky, day|如|rú|like, as if|然|rán|so, thus|作|zuò|to do, to make|方|fāng|square, direction|成|chéng|to become, to succeed|者|zhě|one who… (-er)|多|duō|many|日|rì|sun, day|都|dōu|all, both|三|sān|three|小|xiǎo|small|想|xiǎng|to think, to want|二|èr|two|无|wú|without|同|tóng|same|么|me|as in 什么 (what)|经|jīng|to pass through, experience|法|fǎ|law, method|当|dāng|should, when|起|qǐ|to rise, to get up|与|yǔ|with, and|好|hǎo|good|看|kàn|to look, to watch|学|xué|to study|进|jìn|to enter|种|zhǒng|kind, type|将|jiāng|will, shall (formal)|还|hái|still, yet|分|fēn|to divide, minute|此|cǐ|this (literary)|心|xīn|heart|前|qián|front, before|面|miàn|face, surface, noodles|又|yòu|again|定|dìng|to fix, to settle|见|jiàn|to see|只|zhǐ|only|主|zhǔ|master, main|没|méi|not have|公|gōng|public, fair|从|cóng|from").split("|");
+var C=[];for(var i=0;i<D.length;i+=3)C.push({h:D[i],p:D[i+1],m:D[i+2]});
+var E=`的|这是我的书。|Zhè shì wǒ de shū.|This is my book.
+一|我有一个朋友。|Wǒ yǒu yí ge péngyou.|I have a friend.
+是|他是老师。|Tā shì lǎoshī.|He is a teacher.
+不|我不想去。|Wǒ bù xiǎng qù.|I don’t want to go.
+了|我吃了。|Wǒ chī le.|I’ve eaten.
+人|他是好人。|Tā shì hǎo rén.|He is a good person.
+我|我是学生。|Wǒ shì xuésheng.|I am a student.
+在|我在家。|Wǒ zài jiā.|I am at home.
+有|我有一只猫。|Wǒ yǒu yì zhī māo.|I have a cat.
+他|他很高。|Tā hěn gāo.|He is tall.
+这|这是什么？|Zhè shì shénme?|What is this?
+为|你为谁做饭？|Nǐ wèi shéi zuò fàn?|Who are you cooking for?
+之|他是我的朋友之一。|Tā shì wǒ de péngyou zhī yī.|He is one of my friends.
+大|这个房子很大。|Zhège fángzi hěn dà.|This house is very big.
+来|请你来我家。|Qǐng nǐ lái wǒ jiā.|Please come to my home.
+以|你可以坐这里。|Nǐ kěyǐ zuò zhèlǐ.|You can sit here.
+个|我要三个苹果。|Wǒ yào sān ge píngguǒ.|I want three apples.
+中|我在中国。|Wǒ zài Zhōngguó.|I am in China.
+上|书在桌子上。|Shū zài zhuōzi shàng.|The book is on the table.
+们|我们是朋友。|Wǒmen shì péngyou.|We are friends.
+到|我到家了。|Wǒ dào jiā le.|I’ve arrived home.
+说|请说中文。|Qǐng shuō Zhōngwén.|Please speak Chinese.
+国|你是哪国人？|Nǐ shì nǎ guó rén?|Which country are you from?
+和|我和他是朋友。|Wǒ hé tā shì péngyou.|He and I are friends.
+地|他慢慢地走。|Tā mànmān de zǒu.|He walks slowly.
+也|我也是学生。|Wǒ yě shì xuésheng.|I’m a student too.
+子|他有一个儿子。|Tā yǒu yí ge érzi.|He has a son.
+时|你什么时候来？|Nǐ shénme shíhou lái?|When are you coming?
+道|我知道。|Wǒ zhīdào.|I know.
+出|他出去了。|Tā chūqù le.|He went out.
+而|这个好，而那个不好。|Zhège hǎo, ér nàge bù hǎo.|This one is good, but that one is not.
+要|我要喝水。|Wǒ yào hē shuǐ.|I want to drink water.
+于|他生于北京。|Tā shēng yú Běijīng.|He was born in Beijing.
+就|我马上就来。|Wǒ mǎshàng jiù lái.|I’ll come right away.
+下|他在楼下。|Tā zài lóu xià.|He is downstairs.
+得|你说得很好。|Nǐ shuō de hěn hǎo.|You speak very well.
+可|我可以进来吗？|Wǒ kěyǐ jìnlái ma?|May I come in?
+你|你好吗？|Nǐ hǎo ma?|How are you?
+年|一年有十二个月。|Yì nián yǒu shí’èr ge yuè.|A year has twelve months.
+生|生日快乐！|Shēngrì kuàilè!|Happy birthday!
+自|我自己做饭。|Wǒ zìjǐ zuò fàn.|I cook for myself.
+会|我会说中文。|Wǒ huì shuō Zhōngwén.|I can speak Chinese.
+那|那是我的家。|Nà shì wǒ de jiā.|That is my home.
+后|吃饭后我就走。|Chī fàn hòu wǒ jiù zǒu.|After eating, I’ll leave.
+能|你能来吗？|Nǐ néng lái ma?|Can you come?
+对|你说得对。|Nǐ shuō de duì.|You’re right.
+着|他坐着看书。|Tā zuò zhe kàn shū.|He sits reading.
+事|这是什么事？|Zhè shì shénme shì?|What is this about?
+其|其中一个是我的。|Qízhōng yí ge shì wǒ de.|One of them is mine.
+里|书在包里。|Shū zài bāo lǐ.|The book is in the bag.
+所|这是我所知道的。|Zhè shì wǒ suǒ zhīdào de.|This is what I know.
+去|我去学校。|Wǒ qù xuéxiào.|I go to school.
+行|这样行吗？|Zhèyàng xíng ma?|Is this OK?
+过|我去过中国。|Wǒ qùguò Zhōngguó.|I have been to China.
+家|我家很大。|Wǒ jiā hěn dà.|My home is big.
+十|我有十本书。|Wǒ yǒu shí běn shū.|I have ten books.
+用|我用手机。|Wǒ yòng shǒujī.|I use a phone.
+发|我发给你。|Wǒ fā gěi nǐ.|I’ll send it to you.
+天|今天天气很好。|Jīntiān tiānqì hěn hǎo.|The weather is good today.
+如|如果你来，我很高兴。|Rúguǒ nǐ lái, wǒ hěn gāoxìng.|If you come, I’ll be happy.
+然|当然可以！|Dāngrán kěyǐ!|Of course you can!
+作|我在工作。|Wǒ zài gōngzuò.|I am working.
+方|你住在什么地方？|Nǐ zhù zài shénme dìfang?|Where do you live?
+成|他成了老师。|Tā chéng le lǎoshī.|He became a teacher.
+者|他是学者。|Tā shì xuézhě.|He is a scholar.
+多|这里人很多。|Zhèlǐ rén hěn duō.|There are many people here.
+日|今天是星期日。|Jīntiān shì xīngqīrì.|Today is Sunday.
+都|我们都是学生。|Wǒmen dōu shì xuésheng.|We are all students.
+三|我有三个朋友。|Wǒ yǒu sān ge péngyou.|I have three friends.
+小|这只猫很小。|Zhè zhī māo hěn xiǎo.|This cat is very small.
+想|我想喝茶。|Wǒ xiǎng hē chá.|I want to drink tea.
+二|今天是二号。|Jīntiān shì èr hào.|Today is the 2nd.
+无|这很无聊。|Zhè hěn wúliáo.|This is boring.
+同|我们是同学。|Wǒmen shì tóngxué.|We are classmates.
+么|你吃什么？|Nǐ chī shénme?|What are you eating?
+经|我已经吃了。|Wǒ yǐjīng chī le.|I’ve already eaten.
+法|我会说法语。|Wǒ huì shuō Fǎyǔ.|I can speak French.
+当|我当老师。|Wǒ dāng lǎoshī.|I work as a teacher.
+起|我七点起床。|Wǒ qī diǎn qǐchuáng.|I get up at seven.
+与|他与我一起去。|Tā yǔ wǒ yìqǐ qù.|He goes with me.
+好|今天很好。|Jīntiān hěn hǎo.|Today is good.
+看|我看书。|Wǒ kàn shū.|I read a book.
+学|我学中文。|Wǒ xué Zhōngwén.|I study Chinese.
+进|请进。|Qǐng jìn.|Please come in.
+种|这种水果很好吃。|Zhè zhǒng shuǐguǒ hěn hǎochī.|This kind of fruit is tasty.
+将|我们将在明天见面。|Wǒmen jiāng zài míngtiān jiànmiàn.|We will meet tomorrow.
+还|我还想喝。|Wǒ hái xiǎng hē.|I still want to drink.
+分|现在三点十分。|Xiànzài sān diǎn shí fēn.|It’s ten past three.
+此|因此我不去。|Yīncǐ wǒ bú qù.|Therefore, I’m not going.
+心|我很开心。|Wǒ hěn kāixīn.|I’m very happy.
+前|他在我前面。|Tā zài wǒ qiánmiàn.|He is in front of me.
+面|我想吃面。|Wǒ xiǎng chī miàn.|I want to eat noodles.
+又|他又来了。|Tā yòu lái le.|He came again.
+定|我一定去。|Wǒ yídìng qù.|I will definitely go.
+见|明天见！|Míngtiān jiàn!|See you tomorrow!
+只|我只有一本书。|Wǒ zhǐ yǒu yì běn shū.|I only have one book.
+主|这是主要的事。|Zhè shì zhǔyào de shì.|This is the main thing.
+没|我没有钱。|Wǒ méiyǒu qián.|I have no money.
+公|他在公司工作。|Tā zài gōngsī gōngzuò.|He works at a company.
+从|我从中国来。|Wǒ cóng Zhōngguó lái.|I come from China.`;
+var EX={};E.split("\n").forEach(function(l){var f=l.split("|");if(f.length>=4)EX[f[0]]={z:f[1],p:f[2],e:f[3]}});
+function ex(h){var x=EX[h];if(!x)return"";return'<div class="ex"><div class="hz">'+x.z+'</div><div>'+x.p+'</div><div class="en">'+x.e+'</div>'+(CAN?'<button onclick="say(EX[\''+h+'\'].z)">🔊 Hear sentence</button>':'')+'</div>'}
+var KEY="hanzi100";
+var S=load();
+function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&typeof o.n==="number")return o}}catch(e){}return{n:0,date:"",st:{}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){return new Date().toLocaleDateString("en-CA")}
+function $(h){document.getElementById("app").innerHTML=h;window.scrollTo(0,0)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function stat(h){return S.st[h]||(S.st[h]={ok:0,bad:0})}
+var CAN="speechSynthesis" in window&&"SpeechSynthesisUtterance" in window;
+function say(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="zh-CN";u.rate=.8;var v=speechSynthesis.getVoices().filter(function(x){return /^zh/i.test(x.lang)})[0];if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function sp(h){return CAN?'<button class="sp" onclick="say(\''+h+'\')">🔊 Hear it</button>':''}
+var batch=[],bi=0,Q=[],qi=0,score=0,missed=[];
+
+function home(){
+  var n=S.n,t=today(),did=S.date===t,h='<h1>100 characters, 3 a day</h1>';
+  h+='<p class="sub">'+(n===0?'Learn three new characters each day. Every test covers everything you’ve learned so far.':n+' of 100 learned')+'</p>';
+  h+='<div class="bar"><i style="width:'+n+'%"></i></div>';
+  if(did&&n>0){
+    h+='<p class="sub">Today’s characters</p><div class="trio">'+C.slice(Math.max(0,n-3),n).map(function(c){return'<div><span class="hz">'+c.h+'</span><small>'+c.p+'</small></div>'}).join("")+'</div>';
+    h+='<button class="p" onclick="startQuiz()">Test me on all '+n+'</button>';
+    h+='<button onclick="learn(true)">Review today’s 3</button>';
+    if(n<100)h+='<button onclick="learn(false)">Learn 3 more today</button>';
+  }else{
+    if(n<100)h+='<button class="p" onclick="learn(false)">Learn today’s 3</button>';
+    if(n>0)h+='<button onclick="startQuiz()">Test me on what I’ve learned</button>';
+  }
+  if(n>=100)h+='<p class="sub">You’ve learned all 100. Keep testing to make them stick.</p>';
+  if(n>0){
+    h+='<h2>Your characters</h2><p class="sub">Red means you often miss it. Green means you know it well.</p><div class="grid">'+C.slice(0,n).map(function(c){
+      var s=S.st[c.h]||{ok:0,bad:0},k=s.bad>s.ok&&s.bad>0?"weak":(s.ok>=3&&s.ok>s.bad*2?"strong":"");
+      return'<div class="'+k+'"><span class="hz">'+c.h+'</span><small>'+c.p.split(" / ")[0]+'</small></div>'}).join("")+'</div>';
+    h+='<button class="link" id="rs" onclick="askReset()">Reset progress</button>';
+  }
+  $(h);
+}
+function askReset(){document.getElementById("rs").outerHTML='<div><p class="sub">This deletes all your progress.</p><button onclick="doReset()" style="color:var(--bad)">Yes, reset everything</button><button onclick="home()">Keep my progress</button></div>'}
+function doReset(){S={n:0,date:"",st:{}};save();home()}
+
+function learn(review){
+  if(!review){S.n=Math.min(100,S.n+3);S.date=today();save()}
+  batch=C.slice(Math.max(0,S.n-3),S.n);bi=0;card();
+}
+function card(){
+  var c=batch[bi],last=bi===batch.length-1;
+  $('<p class="prog"><span>Character '+(bi+1)+' of '+batch.length+'</span></p><div class="card"><span class="hz big">'+c.h+'</span><div class="py">'+c.p+'</div><div class="mn">'+c.m+'</div>'+sp(c.h)+'</div>'+
+  (last?'<button class="p" onclick="startQuiz()">Test me now</button><button onclick="home()">Back to start</button>':'<button class="p" onclick="bi++;card()">Next character</button>')+
+  (bi>0?'<button onclick="bi--;card()">Previous</button>':''));
+}
+
+function startQuiz(){
+  var n=S.n,pool=C.slice(0,n),count=Math.min(10,n*2);
+  var w=pool.map(function(c,i){var s=stat(c.h);return{c:c,w:Math.max(.3,1+s.bad*2-Math.min(s.ok,5)*.15+(i>=n-3?1.5:0))}});
+  var pick=[];
+  while(pick.length<count){
+    var ws=w.filter(function(x){return count>n?true:pick.indexOf(x.c)<0});
+    var tot=ws.reduce(function(a,x){return a+x.w},0),r=Math.random()*tot,ch=ws[ws.length-1];
+    for(var i=0;i<ws.length;i++){r-=ws[i].w;if(r<=0){ch=ws[i];break}}
+    var prev=pick[pick.length-1];if(ch.c===prev&&n>1&&ws.length>1)continue;
+    pick.push(ch.c);
+  }
+  var types=["m","p","c"];
+  Q=pick.map(function(c){return mk(c,types[Math.floor(Math.random()*3)],pool)});
+  qi=0;score=0;missed=[];ask();
+}
+function mk(c,t,pool){
+  var f=t==="c"?"h":(t==="m"?"m":"p"),seen={},others=shuffle(pool.concat(shuffle(C))).filter(function(x){
+    if(x===c||x[f]===c[f]||seen[x[f]])return false;seen[x[f]]=1;return true}).slice(0,3);
+  return{c:c,t:t,f:f,o:shuffle([c].concat(others))};
+}
+function ask(){
+  var q=Q[qi],c=q.c,h='<p class="prog"><span>Question '+(qi+1)+' of '+Q.length+'</span><span>'+score+' correct</span></p><div class="card q">';
+  if(q.t==="m")h+='<p class="ask">What does this mean?</p><span class="hz big">'+c.h+'</span>'+sp(c.h);
+  else if(q.t==="p")h+='<p class="ask">How do you say this?</p><span class="hz big">'+c.h+'</span>';
+  else h+='<p class="ask">Which character means…</p><div class="m">'+c.m+'</div>'+(c.p?'':'');
+  h+='</div><div class="opts">'+q.o.map(function(o,i){return'<button class="'+(q.t==="c"?"hz":"")+'" onclick="ans('+i+')">'+o[q.f]+'</button>'}).join("")+'</div><div class="fb" id="fb"></div><div id="nx"></div>';
+  $(h);
+}
+function ans(i){
+  var q=Q[qi],bs=document.querySelectorAll(".opts button"),right=q.o[i]===q.c,s=stat(q.c.h);
+  bs.forEach(function(b,j){b.disabled=true;if(q.o[j]===q.c)b.classList.add("ok");else if(j===i)b.classList.add("no")});
+  var fb=document.getElementById("fb");
+  if(right){score++;s.ok++;fb.className="fb ok";fb.textContent="Correct"}
+  else{s.bad++;missed.push(q.c);fb.className="fb no";fb.textContent="Not quite"}
+  save();
+  var last=qi===Q.length-1;
+  document.getElementById("nx").innerHTML='<div class="info"><span class="hz">'+q.c.h+'</span><b>'+q.c.p+'</b><span>'+q.c.m+'</span></div>'+(right?ex(q.c.h):'')+sp(q.c.h)+'<button class="p" id="nb" onclick="'+(last?'finish()':'qi++;ask()')+'">'+(last?'See results':'Next question')+'</button>';
+  document.getElementById("nb").focus();
+}
+function finish(){
+  var seen={},m=missed.filter(function(c){return seen[c.h]?false:(seen[c.h]=1)}),pc=Math.round(score/Q.length*100);
+  var h='<h1>Test complete</h1><p class="score">'+score+' / '+Q.length+'</p><p class="sub">'+(pc===100?'Perfect round.':pc>=70?'Solid. The ones you missed will come up more often.':'Keep going. The ones you missed will come up more often.')+'</p>';
+  if(m.length)h+='<h2>Review these</h2>'+m.map(function(c){return'<div class="miss"><span class="hz">'+c.h+'</span><span><b>'+c.p+'</b> '+c.m+'</span></div>'}).join("")+'<div style="height:20px"></div>';
+  if(S.n<100)h+='<button class="p" onclick="learn(false)">Learn 3 more</button>';
+  h+='<button'+(S.n<100?'':' class="p"')+' onclick="startQuiz()">Test again</button><button onclick="home()">Done for now</button>';
+  $(h);
+}
+home();
+</script>
+</body>
+</html>
